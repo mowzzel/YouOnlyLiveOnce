@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Latang — Set Sail for The Odyssey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0b1a2b;
+    --night-deep:#081320;
+    --parchment:#efe3c6;
+    --parchment-dark:#e3d3ab;
+    --bronze:#a9752f;
+    --bronze-dark:#7a5420;
+    --aegean:#1b4b66;
+    --ink:#241a0f;
+    --gold:#c9a227;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+    font-family:'Space Mono', monospace;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(201,162,39,0.10), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(201,162,39,0.08), transparent 45%),
+      var(--night);
+    background-color:var(--night);
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(1px 1px at 10% 20%, #fff 40%, transparent 50%),
+      radial-gradient(1px 1px at 30% 65%, #fff 40%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 50% 15%, #fff 40%, transparent 50%),
+      radial-gradient(1px 1px at 70% 45%, #fff 40%, transparent 50%),
+      radial-gradient(1px 1px at 85% 75%, #fff 40%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 92% 25%, #fff 40%, transparent 50%),
+      radial-gradient(1px 1px at 15% 85%, #fff 40%, transparent 50%),
+      radial-gradient(1px 1px at 60% 90%, #fff 40%, transparent 50%);
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  .panel{
+    position:relative;
+    width:100%;
+    max-width:560px;
+    background:var(--parchment);
+    border:3px solid var(--bronze-dark);
+    border-radius:2px;
+    box-shadow:0 0 0 6px var(--night-deep), 0 20px 50px rgba(0,0,0,0.55);
+    padding:38px 30px 34px;
+    text-align:center;
+  }
+
+  .key-border{
+    height:14px;
+    background-image:repeating-linear-gradient(
+      90deg,
+      var(--bronze) 0px, var(--bronze) 6px,
+      transparent 6px, transparent 12px
+    );
+    opacity:0.55;
+    margin-bottom:20px;
+  }
+
+  .laurel{
+    display:flex;
+    justify-content:center;
+    margin-bottom:6px;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:4px;
+    color:var(--aegean);
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+
+  h1{
+    font-family:'Cinzel', serif;
+    font-weight:900;
+    font-size:38px;
+    color:var(--bronze-dark);
+    letter-spacing:2px;
+    margin:0 0 22px;
+    line-height:1.15;
+  }
+
+  .scroll{
+    position:relative;
+    background:var(--parchment-dark);
+    border:2px solid var(--bronze);
+    border-radius:3px;
+    padding:24px 26px;
+    margin:0 auto 22px;
+    max-width:430px;
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:23px;
+    font-weight:600;
+    color:var(--ink);
+    outline-offset:2px;
+  }
+  .scroll::before, .scroll::after{
+    content:"❧";
+    color:var(--bronze);
+    font-size:18px;
+    display:block;
+  }
+  .scroll::before{ margin-bottom:8px; }
+  .scroll::after{ margin-top:8px; transform:scaleY(-1); }
+  .scroll[contenteditable]:focus{ outline:2px dashed var(--aegean); }
+
+  .edit-hint{
+    font-size:10px;
+    color:var(--aegean);
+    opacity:0.7;
+    margin:-14px 0 20px;
+    letter-spacing:1px;
+  }
+
+  .ticket{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--aegean);
+    color:#f1e4bd;
+    border:2px solid var(--bronze-dark);
+    border-radius:4px;
+    padding:12px 16px;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:1px;
+    margin:0 auto 30px;
+    max-width:430px;
+  }
+  .ticket b{ color:#fff; font-size:14px; }
+
+  .actions{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    height:170px;
+    overflow:visible;
+  }
+
+  button{
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:1.5px;
+    padding:15px 28px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:transform 0.12s ease;
+    text-transform:uppercase;
+  }
+  button:active{ transform:scale(0.96); }
+
+  #yesBtn{
+    background:linear-gradient(180deg, var(--gold), var(--bronze-dark));
+    color:#fff8e6;
+    border:2px solid var(--bronze-dark);
+    box-shadow:0 4px 0 var(--bronze-dark);
+  }
+  #yesBtn:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--bronze-dark); }
+
+  #noBtn{
+    background:var(--parchment);
+    color:var(--ink);
+    border:2px solid var(--bronze);
+    position:absolute;
+    box-shadow:0 3px 0 var(--bronze);
+    z-index:5;
+    font-size:13px;
+    padding:12px 20px;
+  }
+
+  .disclaimer{
+    margin-top:22px;
+    font-size:10px;
+    color:#6b5a3a;
+    letter-spacing:0.5px;
+  }
+
+  .result{
+    display:none;
+    margin-top:6px;
+  }
+  .result.show{ display:block; }
+  .actions.hide{ display:none; }
+
+  .banner{
+    font-family:'Cinzel', serif;
+    font-weight:900;
+    font-size:30px;
+    color:var(--bronze-dark);
+    letter-spacing:1px;
+    margin-bottom:8px;
+  }
+  .result p{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:19px;
+    margin:4px 0 0;
+    color:var(--ink);
+  }
+
+  @media (max-width:480px){
+    h1{ font-size:29px; }
+    .scroll{ font-size:19px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <div class="key-border"></div>
+  <div class="laurel">
+    <svg width="64" height="28" viewBox="0 0 64 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 4 C24 10, 20 18, 24 24" stroke="#a9752f" stroke-width="2" fill="none"/>
+      <path d="M32 4 C40 10, 44 18, 40 24" stroke="#a9752f" stroke-width="2" fill="none"/>
+      <ellipse cx="26" cy="10" rx="3" ry="1.6" fill="#a9752f" transform="rotate(-30 26 10)"/>
+      <ellipse cx="22" cy="16" rx="3" ry="1.6" fill="#a9752f" transform="rotate(-15 22 16)"/>
+      <ellipse cx="23" cy="22" rx="3" ry="1.6" fill="#a9752f" transform="rotate(10 23 22)"/>
+      <ellipse cx="38" cy="10" rx="3" ry="1.6" fill="#a9752f" transform="rotate(30 38 10)"/>
+      <ellipse cx="42" cy="16" rx="3" ry="1.6" fill="#a9752f" transform="rotate(15 42 16)"/>
+      <ellipse cx="41" cy="22" rx="3" ry="1.6" fill="#a9752f" transform="rotate(-10 41 22)"/>
+    </svg>
+  </div>
+
+  <div class="eyebrow">An invitation for : Latang</div>
+  <h1>AN&nbsp;ODYSSEY&nbsp;AWAITS</h1>
+
+  <div class="scroll" contenteditable="true" spellcheck="false">Latang, will you watch <em>The Odyssey with me</em> in theaters?</div>
+
+  <div class="ticket">⚓ <b>Wednesday, July 29, 2026</b> — Time : You Pick</div>
+
+  <div class="actions" id="actions">
+    <button id="yesBtn">Sail With Me</button>
+    <h1 id="noBtn">No, I'll stay in My Ship</h1>
+  </div>
+
+  <div class="result" id="result">
+    <div class="banner">The Voyage Begins</div>
+    <p>It's a date, Latang. Send the showtime and I'll pick you up.</p>
+  </div>
+
+  <div class="disclaimer">the winds refuse to carry "no" anywhere near "yes"</div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://gfayftghozqcretkmtzn.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_orgtd6XTBTOIvhJ-4h5CGw_EnIpCG63';
+
+  function logResponse(answer){
+    fetch(SUPABASE_URL + '/rest/v1/responses', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({
+        name: 'Claresta Livia Daniel',
+        answer: answer,
+        movie: 'The Odyssey'
+      })
+    }).catch(function(err){ console.error('Could not log response:', err); });
+  }
+
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const actions = document.getElementById('actions');
+  const result = document.getElementById('result');
+
+  let cooling = false;
+  const margin = 14;
+
+  function noFlyZone(){
+    const zone = actions.getBoundingClientRect();
+    const yRect = yesBtn.getBoundingClientRect();
+    return {
+      left: yRect.left - zone.left - margin,
+      right: yRect.right - zone.left + margin,
+      bottom: yRect.bottom - zone.top + margin
+    };
+  }
+
+  function placeStart(){
+    const zone = actions.getBoundingClientRect();
+    const yRect = yesBtn.getBoundingClientRect();
+    const bRect = noBtn.getBoundingClientRect();
+    const x = (yRect.left - zone.left) + (yRect.width - bRect.width) / 2;
+    const y = (yRect.bottom - zone.top) + margin;
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  function dodge(){
+    if (cooling) return;
+    cooling = true;
+    const zone = actions.getBoundingClientRect();
+    const bRect = noBtn.getBoundingClientRect();
+    const pad = 8;
+    const nfz = noFlyZone();
+    const maxX = Math.max(pad + 1, zone.width - bRect.width - pad);
+    const minY = Math.max(pad, nfz.bottom);
+    const maxY = Math.max(minY + 1, zone.height - bRect.height - pad);
+    const x = pad + Math.random() * (maxX - pad);
+    const y = minY + Math.random() * (maxY - minY);
+    noBtn.style.transform = 'none';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    setTimeout(function(){ cooling = false; }, 220);
+  }
+
+  window.addEventListener('load', placeStart);
+  placeStart();
+
+  function proximityCheck(e){
+    const bRect = noBtn.getBoundingClientRect();
+    const cx = bRect.left + bRect.width / 2;
+    const cy = bRect.top + bRect.height / 2;
+    const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+    const threshold = Math.max(bRect.width, bRect.height) * 1.1;
+    if (dist < threshold) dodge();
+  }
+
+  document.addEventListener('mousemove', proximityCheck);
+  noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(); }, {passive:false});
+  noBtn.addEventListener('click', function(e){ e.preventDefault(); dodge(); });
+
+  yesBtn.addEventListener('click', function(){
+    logResponse('yes');
+    actions.classList.add('hide');
+    result.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
